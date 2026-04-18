@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeE - Талдаушы</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #2c3e50; margin-bottom: 10px; }
+        input { width: 80%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #3498db; }
+        button { background: #3498db; color: white; border: none; padding: 12px 20px; margin-top: 15px; border-radius: 8px; cursor: pointer; font-size: 16px; width: 85%; }
+        button:hover { background: #2980b9; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: left; }
+        /* Түстер F-Index бойынша */
+        .danger-5 { background: #ffebee; border: 1px solid #ffcdd2; color: #b71c1c; } /* Қызыл */
+        .danger-4 { background: #fff3e0; border: 1px solid #ffe0b2; color: #e65100; } /* Қызғылт сары */
+        .danger-3 { background: #fffde7; border: 1px solid #fff59d; color: #f57f17; } /* Сары */
+        .danger-2 { background: #e8f5e9; border: 1px solid #c8e6c9; color: #2e7d32; } /* Жасыл */
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>SafeE 🛡️</h2>
+    <p>Консерванттың F-индексін тексеріңіз</p>
+    
+    <input type="text" id="eInput" placeholder="Мысалы: E211">
+    <button onclick="analyzeE()">Талдау жасау</button>
+
+    <div id="result">
+        <strong id="resName"></strong> <br>
+        <span>F-Index: </span><span id="resIndex" style="font-weight: bold;"></span> <br>
+        <p id="resEffect" style="margin-top: 8px; font-size: 14px;"></p>
+    </div>
+</div>
+
+<script>
+    const database = {
+        // Сен сұраған жаңа консерванттар
+        "E200": { name: "Сорбин қышқылы", index: 3, effect: "Орташа тежегіш. Зеңге қарсы тұрады, бірақ тым көп мөлшерде В12 дәруменін сіңіруді баяулатады." },
+        "E210": { name: "Бензой қышқылы", index: 5, effect: "Аса қауіпті. Жасушалық деңгейдегі ферменттерді бұғаттайды. Аллергия тудыруы мүмкін." },
+        "E282": { name: "Кальций пропионаты", index: 2, effect: "Қауіпсіз деңгейде. Нан өнімдерінде зеңге қарсы қолданылады, ағзадан тез шығады." },
+        
+        // Бұрынғы база
+        "E211": { name: "Натрий бензоаты", index: 5, effect: "Өте қауіпті тежегіш. Ферменттерді бұғаттап, метаболизмді баяулатады." },
+        "E250": { name: "Натрий нитриті", index: 4, effect: "Қауіпті. Гемоглобиннің оттегі тасымалдауын қиындатады." },
+        "E202": { name: "Калий сорбаты", index: 2, effect: "Қауіпсіз. Ағзада тез ыдырайтын табиғиға жақын қоспа." },
+        "E220": { name: "Күкірт диоксиді", index: 4, effect: "Зиянды. Ақуызды өңдейтін ферменттердің жұмысын баяулатады." },
+        "E251": { name: "Натрий нитраты", index: 5, effect: "Аса қауіпті. Бауыр мен асқазан ферменттеріне үлкен салмақ салады." },
+        
+        // Қосымша маңыздылары
+        "E214": { name: "Этилпарабен", index: 4, effect: "Жоғары тежегіш. Гормоналды жүйеге әсер етуі мүмкін, аллерген." },
+        "E235": { name: "Натамицин", index: 4, effect: "Антибиотик-консервант. Пайдалы ішек микрофлорасының ферменттерін жояды." }
+    };
+
+    function analyzeE() {
+        const input = document.getElementById('eInput').value.toUpperCase().trim();
+        const resultDiv = document.getElementById('result');
+        
+        if (database[input]) {
+            const data = database[input];
+            document.getElementById('resName').innerText = data.name;
+            document.getElementById('resIndex').innerText = data.index;
+            document.getElementById('resEffect').innerText = data.effect;
+            
+            // Түстерді индекске қарай автоматты түрде өзгерту
+            resultDiv.className = 'danger-' + data.index;
+            resultDiv.style.display = 'block';
+        } else {
+            alert("Кешіріңіз, бұл код базада табылмады.");
+            resultDiv.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
